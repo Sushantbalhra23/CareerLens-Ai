@@ -8,7 +8,7 @@ export const useDailyTasks = () => {
 
     const fetchTasks = async () => {
         try {
-            const res = await axios.get("http://localhost:5000/tasks")
+            const res = await axios.get("http://localhost:5001/tasks")
 
             const allTasks = Array.isArray(res.data)
                 ? res.data
@@ -28,7 +28,7 @@ export const useDailyTasks = () => {
 
     const addTask = async () => {
         try {
-            await axios.post("http://localhost:5000/tasks", {
+            await axios.post("http://localhost:5001/tasks", {
                 title: "New Task",
                 type: "daily",
                 completed: false,
@@ -46,7 +46,7 @@ export const useDailyTasks = () => {
         const task = dailyTasks.find((t) => t._id === id)
         if (!task) return
 
-        await axios.put(`http://localhost:5000/tasks/${id}`, {
+        await axios.put(`http://localhost:5001/tasks/${id}`, {
             completed: !task.completed
         })
 
@@ -54,12 +54,12 @@ export const useDailyTasks = () => {
     }
 
     const deleteTask = async (id: string) => {
-        await axios.delete(`http://localhost:5000/tasks/${id}`)
+        await axios.delete(`http://localhost:5001/tasks/${id}`)
         fetchTasks()
     }
 
     const editTask = async (id: string, title: string) => {
-        await axios.put(`http://localhost:5000/tasks/${id}`, { title })
+        await axios.put(`http://localhost:5001/tasks/${id}`, { title })
         fetchTasks()
     }
 

@@ -722,7 +722,7 @@ export default function PerformancePage() {
 
   const fetchData = async () => {
     try {
-      const res = await axios.get<Task[]>("http://localhost:5000/tasks")
+      const res = await axios.get<Task[]>("http://localhost:5001/tasks")
       const data = res.data
       setTasks(data)
       calculateMetrics(data)

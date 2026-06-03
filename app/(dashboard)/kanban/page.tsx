@@ -726,12 +726,14 @@ export default function KanbanPage() {
   // ✅ Add task
   const addTask = async (status: string) => {
     try {
+      const title = newTask.trim() || "New Task";
       const res = await API.post("/tasks", {
-        title: "New Task",
+        title,
         status,
         priority: "medium",
       });
       if (res.data) setTasks((prev) => [...prev, res.data]);
+      setNewTask("");
     } catch (err) {
       console.error("ADD ERROR:", err);
     }

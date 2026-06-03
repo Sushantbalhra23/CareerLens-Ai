@@ -488,7 +488,7 @@ export default function CalendarPage() {
   useEffect(() => {
     const fetchTasks = async () => {
       try {
-        const res = await axios.get<Task[]>("http://localhost:5000/tasks?type=calendar")
+        const res = await axios.get<Task[]>("http://localhost:5001/tasks?type=calendar")
         setTasks(res.data)
       } catch (err) {
         console.error(err)
@@ -524,13 +524,13 @@ export default function CalendarPage() {
   //   if (!title || !date) return
 
   //   try {
-  //     await axios.post("http://localhost:5000/tasks", {
+  //     await axios.post("http://localhost:5001/tasks", {
   //       title,
   //       dueDate: date,
   //       type: "kanban",
   //     })
 
-  //     const res = await axios.get<Task[]>("http://localhost:5000/tasks")
+  //     const res = await axios.get<Task[]>("http://localhost:5001/tasks")
   //     setTasks(res.data)
   //   } catch (err) {
   //     console.error(err)
@@ -544,7 +544,7 @@ export default function CalendarPage() {
       if (editingTask) {
         // UPDATE mode (edit / reschedule)
         await axios.put(
-          `http://localhost:5000/tasks/${editingTask._id}`,
+          `http://localhost:5001/tasks/${editingTask._id}`,
           {
             ...editingTask,
             title,
@@ -553,14 +553,14 @@ export default function CalendarPage() {
         )
       } else {
         // CREATE mode
-        await axios.post("http://localhost:5000/tasks", {
+        await axios.post("http://localhost:5001/tasks", {
           title,
           dueDate,
           type: "calendar",
         })
       }
 
-      const res = await axios.get("http://localhost:5000/tasks?type=calendar")
+      const res = await axios.get("http://localhost:5001/tasks?type=calendar")
       setTasks(res.data)
 
       setEditingTask(null)
@@ -613,7 +613,7 @@ export default function CalendarPage() {
 
   const handleDelete = async (id: string) => {
     try {
-      await axios.delete(`http://localhost:5000/tasks/${id}`)
+      await axios.delete(`http://localhost:5001/tasks/${id}`)
 
       setTasks(tasks.filter((task) => task._id !== id))
       setSelectedTasks(selectedTasks.filter((task) => task._id !== id))
@@ -629,12 +629,12 @@ export default function CalendarPage() {
   //   if (!newDate) return
 
   //   try {
-  //     await axios.put(`http://localhost:5000/tasks/${task._id}`, {
+  //     await axios.put(`http://localhost:5001/tasks/${task._id}`, {
   //       ...task,
   //       dueDate: newDate,
   //     })
 
-  //     const res = await axios.get("http://localhost:5000/tasks")
+  //     const res = await axios.get("http://localhost:5001/tasks")
   //     setTasks(res.data)
 
   //   } catch (err) {
@@ -648,12 +648,12 @@ export default function CalendarPage() {
   //   if (!newTitle) return
 
   //   try {
-  //     await axios.put(`http://localhost:5000/tasks/${task._id}`, {
+  //     await axios.put(`http://localhost:5001/tasks/${task._id}`, {
   //       ...task,
   //       title: newTitle,
   //     })
 
-  //     const res = await axios.get("http://localhost:5000/tasks")
+  //     const res = await axios.get("http://localhost:5001/tasks")
   //     setTasks(res.data)
 
   //   } catch (err) {
@@ -723,8 +723,27 @@ export default function CalendarPage() {
 
                   const dayTasks = getTasksForDay(day)
 
+                  const today = new Date()
+
+                  const isToday =
+                    day === today.getDate() &&
+                    month === today.getMonth() &&
+                    year === today.getFullYear()
+
+                  const isSelected = selectedDay === day
+
                   return (
-                    <div key={index} onClick={() => handleDayClick(day)} className="min-h-24 border rounded-lg p-2 hover:bg-accent/40 cursor-pointer">
+                    <div
+                      key={index}
+                      onClick={() => handleDayClick(day)}
+                      className={`min-h-24 border rounded-lg p-2 cursor-pointer transition
+  ${isSelected
+                          ? "bg-primary text-white"
+                          : isToday
+                            ? "bg-primary/10 border-primary"
+                            : "hover:bg-accent/40"
+                        }`}
+                    >
                       <div className="text-sm font-medium">{day}</div>
                       <div className="space-y-1 mt-1">
                         {dayTasks.slice(0, 2).map((task, i) => (
@@ -810,7 +829,7 @@ export default function CalendarPage() {
               No tasks for this day
             </p>
           ) : (
-            <div className="space-y-3">
+            <div className="space-y-3 max-h-75 overflow-y-auto pr-2">
               {selectedTasks.map((task) => (
                 <div
                   key={task._id}

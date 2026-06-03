@@ -1,5 +1,6 @@
 "use client"
 
+import { useAuth } from "@/lib/auth-context"
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
@@ -10,6 +11,26 @@ import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar"
 import { Bell, Moon, Globe, Shield, User, Palette } from "lucide-react"
 
 export default function SettingsPage() {
+  const { user, deleteAccount } = useAuth() || {}
+
+  const nameParts = user?.name?.split(' ') || ['User']
+  const firstName = nameParts[0]
+  const lastName = nameParts.length > 1 ? nameParts.slice(1).join(' ') : ''
+  const email = user?.email || ''
+  const initials = `${firstName.charAt(0)}${lastName.charAt(0)}`.toUpperCase() || 'U'
+
+  const handleDelete = async () => {
+    if (confirm("Are you sure you want to permanently delete your account and all your data? This cannot be undone.")) {
+      try {
+        if (deleteAccount) {
+          await deleteAccount()
+        }
+      } catch (err) {
+        alert("Failed to delete account.")
+      }
+    }
+  }
+
   return (
     <div className="space-y-6 max-w-4xl">
       <div>
@@ -34,7 +55,7 @@ export default function SettingsPage() {
           <div className="flex items-center gap-4">
             <Avatar className="h-20 w-20">
               <AvatarImage src="/placeholder.svg" alt="Profile" />
-              <AvatarFallback className="text-lg">JD</AvatarFallback>
+              <AvatarFallback className="text-lg">{initials}</AvatarFallback>
             </Avatar>
             <div className="space-y-2">
               <Button variant="outline" size="sm">Change Photo</Button>
@@ -45,15 +66,15 @@ export default function SettingsPage() {
           <div className="grid grid-cols-2 gap-4">
             <div className="space-y-2">
               <Label htmlFor="firstName">First Name</Label>
-              <Input id="firstName" defaultValue="John" />
+              <Input id="firstName" defaultValue={firstName} />
             </div>
             <div className="space-y-2">
               <Label htmlFor="lastName">Last Name</Label>
-              <Input id="lastName" defaultValue="Doe" />
+              <Input id="lastName" defaultValue={lastName} />
             </div>
             <div className="space-y-2">
               <Label htmlFor="email">Email</Label>
-              <Input id="email" type="email" defaultValue="john.doe@example.com" />
+              <Input id="email" type="email" defaultValue={email} />
             </div>
             <div className="space-y-2">
               <Label htmlFor="phone">Phone</Label>
@@ -197,7 +218,7 @@ export default function SettingsPage() {
                 Permanently delete your account and data
               </p>
             </div>
-            <Button variant="destructive" size="sm">Delete</Button>
+            <Button variant="destructive" size="sm" onClick={handleDelete}>Delete</Button>
           </div>
         </CardContent>
       </Card>

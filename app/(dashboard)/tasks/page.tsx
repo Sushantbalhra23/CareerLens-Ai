@@ -607,16 +607,17 @@ export default function TasksPage() {
   const addTask = async () => {
     try {
       console.log("ADD CLICKED")
+      const title = newTask.trim() || "New Task"
       await API.post("/tasks", {
-        title: "New Task", // hardcode kar de abhi
+        title,
         type: "daily",
         status: "todo",
         priority: "medium",
         completed: false,
         dueDate: new Date()
-
       })
 
+      setNewTask("")
       fetchTasks()
     } catch (err) {
       console.error("Add error:", err)

@@ -113,7 +113,7 @@
 
 //   const fetchTasks = async () => {
 //     try {
-//       const res = await axios.get("http://localhost:5000/tasks") // ✅
+//       const res = await axios.get("http://localhost:5001/tasks") // ✅
 
 //       console.log("🔥 API DATA:", res.data)
 
@@ -600,7 +600,7 @@ export default function DashboardPage() {
   useEffect(() => {
     const fetchTasks = async () => {
       try {
-        const res = await axios.get("http://localhost:5000/tasks")
+        const res = await axios.get("http://localhost:5001/tasks")
 
         const allTasks = Array.isArray(res.data)
           ? res.data
@@ -648,7 +648,7 @@ export default function DashboardPage() {
   };
 
   const fetchTasks = async () => {
-    const res = await axios.get("http://localhost:5000/tasks", {
+    const res = await axios.get("http://localhost:5001/tasks", {
       withCredentials: true
     })
 
@@ -671,7 +671,7 @@ export default function DashboardPage() {
 
       <div className="grid grid-cols-12 gap-6">
         <div className="col-span-8 space-y-6">
-          <AIPanel tasks={tasks} setTasks={setTasks} ></AIPanel>
+          <AIPanel />
           <KanbanBoard tasks={tasks} setTasks={setTasks} />
         </div>
 

@@ -187,7 +187,7 @@
 
 // // //   const addTask = async (status: string) => {
 // // //     try {
-// // //       const res = await axios.post("http://localhost:5000/tasks", {
+// // //       const res = await axios.post("http://localhost:5001/tasks", {
 // // //         title: "New Task",
 // // //         status,
 // // //         priority: "medium",
@@ -313,7 +313,7 @@
 // // }: { tasks: Task[]; setTasks: (tasks: Task[]) => void }) {
 
 // //   const addTask = async (status: string) => {
-// //     const res = await axios.post("http://localhost:5000/tasks", {
+// //     const res = await axios.post("http://localhost:5001/tasks", {
 // //       title: "New Task",
 // //       status,
 // //       priority: "medium",
@@ -345,7 +345,7 @@
 
 // //   // const addTask = async (status: string) => {
 // //   //   try {
-// //   //     const res = await axios.post("http://localhost:5000/tasks", {
+// //   //     const res = await axios.post("http://localhost:5001/tasks", {
 // //   //       title: "New Task",
 // //   //       status,
 // //   //       priority: "medium",
@@ -359,7 +359,7 @@
 
 // //   const updateTaskStatus = async (id: string, status: string) => {
 // //     try {
-// //       await axios.put(`http://localhost:5000/tasks/${id}`, { status });
+// //       await axios.put(`http://localhost:5001/tasks/${id}`, { status });
 // //       setTasks(tasks.map((t) => (t._id === id ? { ...t, status } : t)));
 // //     } catch (err) {
 // //       console.error(err);
@@ -389,7 +389,7 @@
 
 // //   const deleteTask = async (id: string) => {
 // //     try {
-// //       await axios.delete(`http://localhost:5000/tasks/${id}`);
+// //       await axios.delete(`http://localhost:5001/tasks/${id}`);
 // //       setTasks(tasks.filter((t) => t._id !== id));
 // //     } catch (err) {
 // //       console.error(err);
@@ -537,7 +537,7 @@
 
 //   const addTask = async (status: string) => {
 //     try {
-//       const res = await axios.post("http://localhost:5000/tasks", {
+//       const res = await axios.post("http://localhost:5001/tasks", {
 //         title: "New Task",
 //         status,
 //         priority: "medium",
@@ -555,7 +555,7 @@
 
 //   const updateTaskStatus = async (id: string, status: string) => {
 //     try {
-//       await axios.put(`http://localhost:5000/tasks/${id}`, { status });
+//       await axios.put(`http://localhost:5001/tasks/${id}`, { status });
 //       setTasks(prev =>
 //         prev.map((t) => (t._id === id ? { ...t, status } : t))
 //       );
@@ -566,7 +566,7 @@
 
 //   const deleteTask = async (id: string) => {
 //     try {
-//       await axios.delete(`http://localhost:5000/tasks/${id}`);
+//       await axios.delete(`http://localhost:5001/tasks/${id}`);
 //       setTasks(prev => prev.filter((t) => t._id !== id));
 //     } catch (err) {
 //       console.error("Delete Task Error:", err);
@@ -575,7 +575,7 @@
 
 //   const saveEdit = async (id: string) => {
 //     try {
-//       await axios.put(`http://localhost:5000/tasks/${id}`, { title: editText });
+//       await axios.put(`http://localhost:5001/tasks/${id}`, { title: editText });
 //       setTasks(prev => prev.map((t) => (t._id === id ? { ...t, title: editText } : t)));
 //       setEditingId(null);
 //       setEditText("");
@@ -761,7 +761,7 @@
 
 //   const addTask = async (status: Column["id"]) => {
 //     try {
-//       const res = await axios.post("http://localhost:5000/tasks", {
+//       const res = await axios.post("http://localhost:5001/tasks", {
 //         title: "New Task",
 //         status,
 //         priority: "medium",
@@ -779,7 +779,7 @@
 
 //   const updateTaskStatus = async (id: string, status: Task["status"]) => {
 //     try {
-//       await axios.put(`http://localhost:5000/tasks/${id}`, { status });
+//       await axios.put(`http://localhost:5001/tasks/${id}`, { status });
 //       setTasks(tasks.map(t => t._id === id ? { ...t, status } : t));
 //     } catch (err) {
 //       console.error("Update Status Error:", err);
@@ -788,7 +788,7 @@
 
 //   const deleteTask = async (id: string) => {
 //     try {
-//       await axios.delete(`http://localhost:5000/tasks/${id}`);
+//       await axios.delete(`http://localhost:5001/tasks/${id}`);
 //       setTasks(tasks.filter(t => t._id !== id));
 //     } catch (err) {
 //       console.error("Delete Task Error:", err);
@@ -797,7 +797,7 @@
 
 //   const saveEdit = async (id: string) => {
 //     try {
-//       await axios.put(`http://localhost:5000/tasks/${id}`, { title: editText });
+//       await axios.put(`http://localhost:5001/tasks/${id}`, { title: editText });
 //       setTasks(tasks.map(t => t._id === id ? { ...t, title: editText } : t));
 //       setEditingId(null);
 //       setEditText("");
@@ -956,7 +956,7 @@
 
 //   const addTask = async (status: Column["id"]) => {
 //     try {
-//       const res = await axios.post("http://localhost:5000/tasks", {
+//       const res = await axios.post("http://localhost:5001/tasks", {
 //         title: "New Task",
 //         status,
 //         priority: "medium",
@@ -974,7 +974,7 @@
 
 //   const updateTaskStatus = async (id: string, status: Task["status"]) => {
 //     try {
-//       await axios.put(`http://localhost:5000/tasks/${id}`, { status });
+//       await axios.put(`http://localhost:5001/tasks/${id}`, { status });
 //       setTasks(safeTasks.map(t => t._id === id ? { ...t, status } : t));
 //     } catch (err) {
 //       console.error("Update Status Error:", err);
@@ -983,7 +983,7 @@
 
 //   const deleteTask = async (id: string) => {
 //     try {
-//       await axios.delete(`http://localhost:5000/tasks/${id}`);
+//       await axios.delete(`http://localhost:5001/tasks/${id}`);
 //       setTasks(safeTasks.filter(t => t._id !== id));
 //     } catch (err) {
 //       console.error("Delete Task Error:", err);
@@ -992,7 +992,7 @@
 
 //   const saveEdit = async (id: string) => {
 //     try {
-//       await axios.put(`http://localhost:5000/tasks/${id}`, { title: editText });
+//       await axios.put(`http://localhost:5001/tasks/${id}`, { title: editText });
 //       setTasks(safeTasks.map(t => t._id === id ? { ...t, title: editText } : t));
 //       setEditingId(null);
 //       setEditText("");
@@ -1143,7 +1143,7 @@ export function KanbanBoard({ tasks, setTasks, onDragEnd: onDragEndProp }: Kanba
   // --- Task actions ---
   const addTask = async (status: Column["id"]) => {
     try {
-      const res = await axios.post("http://localhost:5000/tasks", {
+      const res = await axios.post("http://localhost:5001/tasks", {
         title: "New Task",
         status,
         priority: "medium",
@@ -1168,7 +1168,7 @@ export function KanbanBoard({ tasks, setTasks, onDragEnd: onDragEndProp }: Kanba
 
   const updateTaskStatus = async (id: string, status: Task["status"]) => {
     try {
-      await axios.put(`http://localhost:5000/tasks/${id}`, { status });
+      await axios.put(`http://localhost:5001/tasks/${id}`, { status });
       // setTasks(safeTasks.map((t) => (t._id === id ? { ...t, status } : t)));
       setTasks(prev => prev.map((t) => (t._id === id ? { ...t, status } : t)));
     } catch (err) {
@@ -1178,7 +1178,7 @@ export function KanbanBoard({ tasks, setTasks, onDragEnd: onDragEndProp }: Kanba
 
   const deleteTask = async (id: string) => {
     try {
-      await axios.delete(`http://localhost:5000/tasks/${id}`);
+      await axios.delete(`http://localhost:5001/tasks/${id}`);
       // setTasks(safeTasks.filter((t) => t._id !== id));
       setTasks(prev => prev.filter((t) => t._id !== id))
     } catch (err) {
@@ -1188,7 +1188,7 @@ export function KanbanBoard({ tasks, setTasks, onDragEnd: onDragEndProp }: Kanba
 
   const saveEdit = async (id: string) => {
     try {
-      await axios.put(`http://localhost:5000/tasks/${id}`, { title: editText });
+      await axios.put(`http://localhost:5001/tasks/${id}`, { title: editText });
       // setTasks(safeTasks.map((t) => (t._id === id ? { ...t, title: editText } : t)));
       setTasks(prev => prev.map((t) => (t._id === id ? { ...t, title: editText } : t)))
       setEditingId(null);
@@ -1226,7 +1226,7 @@ export function KanbanBoard({ tasks, setTasks, onDragEnd: onDragEndProp }: Kanba
     );
 
     try {
-      await axios.put(`http://localhost:5000/tasks/${draggableId}`, {
+      await axios.put(`http://localhost:5001/tasks/${draggableId}`, {
         status: newStatus,
       });
     } catch (err) {

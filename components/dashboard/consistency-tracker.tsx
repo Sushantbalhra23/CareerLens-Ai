@@ -225,7 +225,7 @@ export function ConsistencyTracker({ tasks, setTasks }: { tasks: any[], setTasks
 
     const date = new Date(`${year}-03-${day.toString().padStart(2, '0')}`);
     try {
-      const res = await axios.post("http://localhost:5000/tasks", {
+      const res = await axios.post("http://localhost:5001/tasks", {
         title: newTaskTitle,
         status: "todo",
         priority: "medium",
